@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>BURO Bangladesh Exam</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    text-align: center;
+    background: white;
+}
+
+.loader {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    background: #fefcfe;
+
+    height: 100%;
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.loader img {
+    max-width: 90%;
+}
+
+.disppear {
+    animation: vanish 1s forwards;
+}
+
+@keyframes vanish {
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+}
+
+.instruction {
+
+    display: block;
+
+    margin: 10px auto;
+
+    width: 90%;
+
+    font-size: 15px;
+
+    font-family: Times New Roman;
+
+    color: #ee4052;
+
+    font-weight: bold;
+
+}
+
+select {
+
+    width: 80%;
+
+    max-width: 600px;
+
+    height: 45px;
+
+    text-align: center;
+
+    font-size: 20px;
+
+    font-family: Times New Roman;
+
+    color: #0033ad;
+
+    font-weight: bold;
+
+}
+
+.exam-image {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    height: auto;
+
+    margin-top: 20px;
+
+}
+
+.guideline {
+
+    font-size: 25px;
+
+    color: black;
+
+    font-family: Times New Roman;
+
+    font-weight: bold;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- LOADING -->
+
+<div class="loader">
+
+    <img
+        src="https://i.ibb.co/hfP2C09/BURO-TM-Logo.gif"
+        alt="BURO">
+
+</div>
+
+
+<!-- TOP IFRAME -->
+
+<iframe
+
+    src="https://script.google.com/macros/s/AKfycbx4iFC4n7U7JkFYW6i9X8L75Vh2F5K-fedVCQvaBHmPcm-Obwe_hg6pSvqcq4x7cPImgA/exec"
+
+    height="175"
+
+    width="100%"
+
+    frameborder="0">
+
+</iframe>
+
+
+<br>
+
+
+<!-- INSTRUCTION -->
+
+<span class="instruction">
+
+নিচের মেনু থেকে আপনার সঠিক ডিভিশন সিলেক্ট করুন
+
+</span>
+
+
+<br>
+
+
+<!-- DIVISION MENU -->
+
+<select onchange="openDivision(this)">
+
+    <option value="">
+
+        👉 Select Your Division
+
+    </option>
+
+
+    <option value="head-office.html">
+
+        Head Office
+
+    </option>
+
+
+    <option value="barishal-division.html">
+
+        Barishal Division
+
+    </option>
+
+
+    <option value="cumilla-division.html">
+
+        Cumilla Division
+
+    </option>
+
+
+    <option value="chattogram-division.html">
+
+        Chattogram Division
+
+    </option>
+
+
+    <option value="dhaka-north-division.html">
+
+        Dhaka North Division
+
+    </option>
+
+
+    <option value="dhaka-south-division.html">
+
+        Dhaka South Division
+
+    </option>
+
+
+    <option value="khulna-division.html">
+
+        Khulna Division
+
+    </option>
+
+
+    <option value="rajshahi-division.html">
+
+        Rajshahi Division
+
+    </option>
+
+
+    <option value="rangpur-division.html">
+
+        Rangpur Division
+
+    </option>
+
+
+    <option value="mymensingh-division.html">
+
+        Mymensingh Division
+
+    </option>
+
+</select>
+
+
+<br>
+
+
+<!-- EXAM IMAGE -->
+
+<img
+
+    src="https://i.ibb.co/8bHRp8S/kkkk.png"
+
+    alt="Exam"
+
+    class="exam-image">
+
+
+<br>
+
+
+<!-- GUIDELINE -->
+
+<a
+
+    href="exam-guideline.html"
+
+    target="_self"
+
+    class="guideline">
+
+    <i>Exam Guideline</i>
+
+</a>
+
+
+<script>
+
+
+function openDivision(select) {
+
+    const page = select.value;
+
+    if (page !== "") {
+
+        window.open(page, "_self");
+
+    }
+
+}
+
+
+const loader = document.querySelector(".loader");
+
+
+window.addEventListener("load", function () {
+
+    setTimeout(function () {
+
+        loader.classList.add("disppear");
+
+    }, 300);
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
