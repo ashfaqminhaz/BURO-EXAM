@@ -1,262 +1,198 @@
 <!DOCTYPE html>
-<html lang="bn">
-
+<html lang="en">
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Exam Finished - BURO Bangladesh</title>
-
-
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-
-        body {
-
-            background: #ffffff;
-
-            font-family:
-                "Times New Roman",
-                "Noto Serif Bengali",
-                serif;
-
-            text-align: center;
-
-        }
-
-
-        .container {
-
-            width: 100%;
-
-            max-width: 1000px;
-
-            margin: auto;
-
-            min-height: 100vh;
-
-            display: flex;
-
-            flex-direction: column;
-
-            align-items: center;
-
-        }
-
-
-        /* LOGO */
-
-        .logo {
-
-            width: 330px;
-
-            max-width: 75%;
-
-            height: auto;
-
-            margin-top: 5px;
-
-        }
-
-
-        /* FINISHED TITLE */
-
-        .title {
-
-            margin-top: 35px;
-
-            font-family: Arial, sans-serif;
-
-            font-size: 48px;
-
-            font-weight: 900;
-
-            font-style: italic;
-
-            color: #1554e8;
-
-            text-decoration: none;
-
-        }
-
-
-        /* MESSAGE */
-
-        .message {
-
-            margin-top: 35px;
-
-            color: #0033cc;
-
-            font-size: 25px;
-
-            line-height: 1.6;
-
-            font-weight: bold;
-
-        }
-
-
-        /* CHECK ICON */
-
-        .check-icon {
-
-            width: 130px;
-
-            height: 130px;
-
-            margin-top: 45px;
-
-            border: 8px solid #1554e8;
-
-            border-radius: 50%;
-
-            display: flex;
-
-            justify-content: center;
-
-            align-items: center;
-
-            color: #1554e8;
-
-            font-size: 75px;
-
-            font-family: Arial, sans-serif;
-
-            font-weight: bold;
-
-        }
-
-
-        /* GO BACK */
-
-        .back-button {
-
-            display: block;
-
-            width: 95%;
-
-            margin-top: 50px;
-
-            padding: 8px;
-
-            background: #173bc5;
-
-            color: white;
-
-            text-decoration: none;
-
-            font-family: Arial, sans-serif;
-
-            font-size: 16px;
-
-            border-radius: 3px;
-
-        }
-
-
-        .back-button:hover {
-
-            background: #0d2ca8;
-
-        }
-
-
-        /* MOBILE */
-
-        @media (max-width: 600px) {
-
-            .logo {
-
-                width: 260px;
-
-            }
-
-
-            .title {
-
-                font-size: 38px;
-
-                margin-top: 30px;
-
-            }
-
-
-            .message {
-
-                font-size: 20px;
-
-                margin-top: 25px;
-
-            }
-
-
-            .check-icon {
-
-                width: 100px;
-
-                height: 100px;
-
-                font-size: 55px;
-
-                margin-top: 35px;
-
-            }
-
-
-            .back-button {
-
-                width: 95%;
-
-                margin-top: 40px;
-
-            }
-
-        }
-
-    </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b7a49">
+<meta name="color-scheme" content="light">
+<title>BURO Bangladesh Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#12263a; --muted:#5d6f7f; --gold2:#f6dc94; --disk:transparent;
+  --green:#0b7a49; --green2:#17a566; --orange:#f7941d; --red:#ee4052;
+  box-sizing:border-box;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Hind Siliguri","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  color:var(--ink);background:#fff;min-height:100vh;min-height:100dvh;
+  -webkit-tap-highlight-color:transparent;text-align:center;
+}
+.app{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+
+.top{border-radius:18px;overflow:hidden}
+.top iframe{display:block;width:100%;height:290px;border:0}
+
+.col{display:contents}
+.hint{padding:4px 10px}
+.hint span{font-size:16px;font-weight:700;color:var(--red);line-height:1.5}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cell{opacity:0}
+body.ready .cell{opacity:1;animation:pop .6s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--i)*60ms + 250ms)}
+
+.dbtn{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:62px;padding:12px 10px;border-radius:14px;background:#fff;color:var(--green);
+  font-size:17px;font-weight:700;text-decoration:none;border:1.5px solid var(--green);
+  transition:transform .2s,box-shadow .25s,background .25s,color .25s,opacity .3s;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.dbtn small{display:block;font-size:12px;font-weight:500;opacity:.75;line-height:1.1}
+.dbtn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);
+  transform:skewX(-20deg);transition:left .7s}
+.dbtn:active{transform:scale(.95)}
+.dbtn:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media (hover:hover){
+  .dbtn:hover{background:var(--green);color:#fff;transform:translateY(-4px);box-shadow:0 14px 22px -12px rgba(11,122,73,.7)}
+  .dbtn:hover::after{left:130%}
+}
+.picked .dbtn{opacity:.45}
+.picked .dbtn.me{opacity:1;transform:scale(.97);border-color:var(--orange)}
+.rip{position:absolute;border-radius:50%;background:rgba(11,122,73,.28);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+
+.guide{align-self:center;display:inline-flex;align-items:center;padding:12px 28px;border-radius:99px;text-decoration:none;
+  font-size:19px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--orange);
+  transition:transform .2s,background .25s,color .25s,box-shadow .25s}
+.guide:active{transform:scale(.96)}
+@media (hover:hover){.guide:hover{background:var(--orange);color:#fff;transform:translateY(-3px);box-shadow:0 12px 20px -12px rgba(247,148,29,.9)}}
+.copy{font-size:13px;color:var(--muted)}
+
+
+/* PC: exam box on the left, divisions on the right (5 x 2), one page, no scroll */
+@media (min-width:900px){
+  html,body{height:100%;overflow:hidden}
+  .app{max-width:1200px;height:100dvh;flex-direction:row;align-items:stretch;gap:28px;padding:16px 28px}
+  .col{display:flex;flex-direction:column;min-width:0;min-height:0;justify-content:flex-start;gap:14px}
+  .col.left{flex:0 0 min(46%,560px)}
+  .col.right{flex:1}
+  .top{flex:1;min-height:0}
+  .top iframe{height:100%}
+  .grid{grid-template-columns:repeat(5,1fr);gap:10px}
+  .dbtn{min-height:clamp(56px,10vh,80px);padding:8px 4px;font-size:clamp(14px,1.2vw,17px)}
+  .dbtn small{font-size:11px}
+}
+
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes rip{to{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  body.ready .cell{animation:none}
+}
+
+/* ===== LOADER (3 seconds) ===== */
+#loader{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);
+  clip-path:circle(150% at 50% 50%);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+#loader.out{clip-path:circle(0% at 50% 50%);pointer-events:none}
+.ld{display:flex;flex-direction:column;align-items:center;padding:20px;transition:opacity .4s,transform .6s}
+#loader.out .ld{opacity:0;transform:scale(.92)}
+.ring{position:relative;width:132px;height:132px;display:grid;place-items:center;animation:ldpop .8s cubic-bezier(.2,1.4,.4,1) both}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #e3efe8;border-top-color:var(--green);border-right-color:var(--orange);animation:spin 1.1s linear infinite}
+.ring img{width:84px;height:84px;object-fit:contain;display:block}
+.ldt{margin-top:16px;font-size:clamp(1.3rem,6vw,1.7rem);font-weight:700;color:var(--green);opacity:0;animation:ldup .6s .35s ease-out forwards}
+.lds{margin-top:2px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);opacity:0;animation:ldup .6s .5s ease-out forwards}
+.ldbar{width:min(220px,60vw);height:4px;margin-top:18px;border-radius:4px;background:#e3efe8;overflow:hidden}
+.ldbar i{display:block;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#0b7a49,#f7941d);animation:fill 2.1s .1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ldpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes ldup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fill{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){
+  .ring,.ring::before,.ldt,.lds{animation:none}.ldt,.lds{opacity:1}
+  .ldbar i{animation-duration:.01s}
+  #loader{transition:opacity .3s}#loader.out{clip-path:none;opacity:0}
+}
+</style>
+<noscript><style>#loader{display:none}.cell{opacity:1!important}</style></noscript>
 </head>
-
-
 <body>
 
-
-<div class="container">
-
-
-    <!-- BURO LOGO -->
-
-    <img
-
-        src="https://i.ibb.co/V0Zs3nxN/BURO-Logo-R.png"
-
-        class="logo"
-
-        alt="BURO Bangladesh">
-
-
-    <!-- TITLE -->
-
-    <div class="title">
-
-        Exam Finished
-
-    </div>
-
-
+<!-- INTRO / LOADER (3 seconds) -->
+<div id="loader" role="status" aria-live="polite" aria-label="Loading">
+  <div class="ld">
+    <div class="ring"><img src="https://agri.burobd.org/Images/BURO%20Logo.png" alt="BURO Bangladesh" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
+    <h1 class="ldt">BURO Bangladesh</h1>
+    <p class="lds">Online Exam Portal</p>
+    <div class="ldbar"><i></i></div>
+  </div>
 </div>
 
+<main class="app">
 
+  <div class="col left">
+    <div class="top">
+      <iframe id="exam" src="https://script.google.com/macros/s/AKfycbx4iFC4n7U7JkFYW6i9X8L75Vh2F5K-fedVCQvaBHmPcm-Obwe_hg6pSvqcq4x7cPImgA/exec" title="BURO" frameborder="0" style="border:0"></iframe>
+    </div>
+  </div>
+
+  <div class="col right">
+    <div class="hint"><span lang="bn">নিচের মেনু থেকে আপনার সঠিক ডিভিশন সিলেক্ট করুন</span></div>
+
+    <nav class="grid" id="grid" aria-label="Select your division">
+      <div class="cell" style="--i:0"><a class="dbtn" href="head-office.html">Head Office<small>Division</small></a></div>
+      <div class="cell" style="--i:1"><a class="dbtn" href="barishal-division.html">Barishal<small>Division</small></a></div>
+      <div class="cell" style="--i:2"><a class="dbtn" href="cumilla-division.html">Cumilla<small>Division</small></a></div>
+      <div class="cell" style="--i:3"><a class="dbtn" href="chattogram-division.html">Chattogram<small>Division</small></a></div>
+      <div class="cell" style="--i:4"><a class="dbtn" href="dhaka-north-division.html">Dhaka North<small>Division</small></a></div>
+      <div class="cell" style="--i:5"><a class="dbtn" href="dhaka-south-division.html">Dhaka South<small>Division</small></a></div>
+      <div class="cell" style="--i:6"><a class="dbtn" href="khulna-division.html">Khulna<small>Division</small></a></div>
+      <div class="cell" style="--i:7"><a class="dbtn" href="rajshahi-division.html">Rajshahi<small>Division</small></a></div>
+      <div class="cell" style="--i:8"><a class="dbtn" href="rangpur-division.html">Rangpur<small>Division</small></a></div>
+      <div class="cell" style="--i:9"><a class="dbtn" href="mymensingh-division.html">Mymensingh<small>Division</small></a></div>
+    </nav>
+
+    <a class="guide" href="exam-guideline.html" target="_self">Exam Guideline</a>
+    <p class="copy">BURO Bangladesh · Online Exam Portal</p>
+  </div>
+
+</main>
+
+<script>
+(function(){
+  var loader=document.getElementById('loader');
+  document.body.style.overflow='hidden';
+  setTimeout(function(){                     // 2.2s intro + 0.8s reveal = 3 seconds
+    loader.classList.add('out');
+    document.body.classList.add('ready');
+    document.body.style.overflow='';
+    setTimeout(function(){loader.style.display='none'},900);
+  },2200);
+})();
+</script>
+<script>
+(function(){
+  var grid=document.getElementById('grid');
+  grid.addEventListener('click',function(e){
+    var a=e.target.closest('a.dbtn');
+    if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;
+    e.preventDefault();
+    var r=a.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);
+    s.className='rip';s.style.width=s.style.height=d+'px';
+    s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+    a.appendChild(s);a.classList.add('me');grid.classList.add('picked');
+    setTimeout(function(){window.location.href=a.href},260);
+  });
+  window.addEventListener('pageshow',function(){
+    grid.classList.remove('picked');
+    [].forEach.call(grid.querySelectorAll('.me'),function(x){x.classList.remove('me')});
+  });
+})();
+</script>
+
+<script>
+/* grow the exam iframe to fit the page inside it (no inner scroll) */
+(function(){
+  var f=document.getElementById('exam');
+  window.addEventListener('message',function(e){
+    if(!/(googleusercontent|google)\.com$/.test(new URL(e.origin).hostname))return;
+    var h=e.data&&Number(e.data.buroH);if(!h)return;
+    if(window.matchMedia('(min-width:900px)').matches){f.style.height='';return}   // PC: the box fills its column
+    f.style.height=Math.max(h,120)+'px';
+  });
+})();
+</script>
 </body>
-
 </html>
