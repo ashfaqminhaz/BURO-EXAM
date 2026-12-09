@@ -35,11 +35,12 @@ body{
   padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px));
 }
 
-/* Auto-adjustable iframe container with tight spacing */
+/* Auto-adjustable iframe container with minimum height 175px */
 .top{border-radius:14px;overflow:hidden;line-height:0}
 .top iframe{
   display:block;
   width:100%;
+  min-height:175px;
   height:175px;
   border:0;
   overflow:hidden;
@@ -86,15 +87,15 @@ body.ready .cell{opacity:1;animation:pop .6s cubic-bezier(.2,1.3,.4,1) backwards
     max-width:1040px;
     min-height:100dvh;
     justify-content:center;
-    padding-top:12px;
-    padding-bottom:12px;
-    gap:10px;
+    padding-top:10px;
+    padding-bottom:10px;
+    gap:8px;
   }
-  .top iframe{height:132px}
+  .top iframe{min-height:175px;height:175px}
   .grid{grid-template-columns:repeat(5,1fr);gap:10px}
-  .dbtn{min-height:58px;padding:6px 6px;font-size:16px;border-radius:14px}
+  .dbtn{min-height:54px;padding:6px 6px;font-size:16px;border-radius:14px}
   .dbtn small{font-size:11px}
-  .guide{padding:9px 26px;font-size:18px}
+  .guide{padding:8px 24px;font-size:17px}
 }
 
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.9)}to{opacity:1;transform:none}}
@@ -199,16 +200,17 @@ body.ready .cell{opacity:1;animation:pop .6s cubic-bezier(.2,1.3,.4,1) backwards
 </script>
 
 <script>
-/* Auto-adjust the exam iframe height seamlessly with no scrollbars */
+/* Auto-adjust the exam iframe height seamlessly with minimum 175px and no scrollbars */
 (function(){
   var f=document.getElementById('exam');
   f.style.overflow='hidden';
+  f.style.minHeight='175px';
   window.addEventListener('message',function(e){
     try{
       if(!/(googleusercontent|google)\.com$/.test(new URL(e.origin).hostname))return;
       var h=e.data&&(Number(e.data.buroH)||Number(e.data.height));
-      if(h&&h>40){
-        f.style.height=(Math.ceil(h)+4)+'px';
+      if(h&&h>0){
+        f.style.height=Math.max(Math.ceil(h)+4,175)+'px';
       }
     }catch(err){}
   });
