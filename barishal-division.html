@@ -20,25 +20,6 @@ iframe {
   src="https://script.google.com/macros/s/AKfycbzRDVQcGNb9Z9SiKCfQcpjIihx52Gt2OKv28ebYQPhtVzqmtLGD6nxKYH57MEQ0EdkP/exec"
   loading="eager">
 </iframe>
-
-<script>
-  const u = "PASTE_ENCODED_URL_HERE";
-  document.getElementById("app").src = atob(u);
-
-  document.addEventListener("contextmenu", e => e.preventDefault());
-  document.addEventListener("keydown", e => {
-    const k = e.key.toLowerCase();
-    if (
-      e.key === "F12" ||
-      (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(k)) ||
-      (e.ctrlKey && ["u", "s"].includes(k)) ||
-      (e.metaKey && e.altKey && ["i", "j", "c", "u"].includes(k))
-    ) {
-      e.preventDefault();
-      return false;
-    }
-  });
-</script>
   
 </body>
 </html>
