@@ -21,5 +21,46 @@ iframe {
   loading="eager">
 </iframe>
 
+<script>
+  // 1. Disable right-click context menu (blocks Inspect, View Page Source, View Frame Source)
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+
+  // 2. Block common DevTools & View Source keyboard shortcuts
+  document.addEventListener("keydown", function (e) {
+    const key = e.key.toLowerCase();
+
+    // F12
+    if (e.key === "F12") {
+      e.preventDefault();
+      return false;
+    }
+
+    // Ctrl+Shift+I / Cmd+Option+I (Inspect Element)
+    // Ctrl+Shift+J / Cmd+Option+J (Console)
+    // Ctrl+Shift+C / Cmd+Option+C (Element Picker)
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key)) {
+      e.preventDefault();
+      return false;
+    }
+
+    // Ctrl+U / Cmd+Option+U (View Page Source)
+    if (
+      ((e.ctrlKey || e.metaKey) && key === "u") ||
+      (e.metaKey && e.altKey && key === "u")
+    ) {
+      e.preventDefault();
+      return false;
+    }
+
+    // Ctrl+S / Cmd+S (Save Page)
+    if ((e.ctrlKey || e.metaKey) && key === "s") {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
+  
 </body>
 </html>
