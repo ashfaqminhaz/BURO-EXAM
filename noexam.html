@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b7a49">
+  <meta name="color-scheme" content="light">
+  <title>No Exams Available</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --green: #0b7a49; --green2: #17a566; --orange: #f7941d; --ink: #12263a; --muted: #5d6f7f; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Hind Siliguri", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: #fff; color: var(--ink); text-align: center; overflow-x: hidden;
+      min-height: 100vh; min-height: 100dvh; -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ---------- background ---------- */
+    .deco { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .deco i { position: absolute; border-radius: 50%; filter: blur(55px); opacity: .55; animation: drift 14s ease-in-out infinite alternate; }
+    .deco i:nth-child(1) { width: 300px; height: 300px; left: -90px; top: -70px; background: #c6ebd6; }
+    .deco i:nth-child(2) { width: 280px; height: 280px; right: -100px; top: 40%; background: #ffe3bd; animation-delay: -5s; }
+    .deco i:nth-child(3) { width: 320px; height: 320px; left: 8%; bottom: -130px; background: #d4eaff; animation-delay: -9s; }
+    .deco b { position: absolute; bottom: -40px; left: var(--l); width: var(--s); height: var(--s); border-radius: 50%;
+      border: 2px solid var(--c); opacity: 0; animation: bub var(--t) linear var(--d) infinite; }
+
+    .page {
+      position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; max-width: 720px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(26px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .logoBox { animation: bobby 5s ease-in-out 1.2s infinite; }
+    .logo { display: block; width: clamp(120px, 34vw, 160px); height: auto; animation: logoIn .9s cubic-bezier(.2, 1.4, .4, 1) both; }
+
+    /* ---------- illustration ---------- */
+    .stage { position: relative; width: min(64vw, 250px); aspect-ratio: 1; margin-top: 8px; animation: rise .8s ease-out .2s both; }
+    .stage svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    .glow { transform-origin: 110px 100px; animation: pulse 3.4s ease-in-out infinite; }
+    .orbit { transform-origin: 110px 100px; animation: spin 16s linear infinite; }
+    .orbit2 { transform-origin: 110px 100px; animation: spin 11s linear infinite reverse; }
+    .board { transform-origin: 110px 100px; animation: board 5s ease-in-out infinite; }
+    .sk { animation: sk 1.6s ease-in-out infinite; }
+    .sk:nth-of-type(2) { animation-delay: .25s; } .sk:nth-of-type(3) { animation-delay: .5s; }
+    .lens { animation: scan 6.5s ease-in-out infinite; }
+    .hand { transform-origin: 188px 38px; animation: spin 6s linear infinite; }
+    .tag { position: absolute; font-size: clamp(22px, 6vw, 30px); filter: drop-shadow(0 6px 6px rgba(0,0,0,.16)); animation: bobby 4.5s ease-in-out infinite; }
+    .t2 { left: -4%; bottom: 12%; animation-delay: -1.5s; }
+    .t3 { left: 2%; top: 6%; animation-delay: -3s; font-size: clamp(16px, 4.5vw, 22px); animation-name: twinkle; animation-duration: 2.2s; }
+    .zz { position: absolute; right: 8%; top: 4%; width: 40px; height: 40px; }
+    .zz b { position: absolute; left: 0; bottom: 0; font: 700 18px "Hind Siliguri", sans-serif; color: #3b82f6; opacity: 0; animation: zup 2.7s ease-out infinite; }
+    .zz b:nth-child(2) { animation-delay: .9s; font-size: 23px; } .zz b:nth-child(3) { animation-delay: 1.8s; font-size: 28px; }
+    .q { position: absolute; font: 700 clamp(18px, 5vw, 26px) "Hind Siliguri", sans-serif; color: var(--orange); opacity: 0; animation: qup 3.2s ease-out infinite; }
+    .q1 { left: 6%; top: 46%; } .q2 { right: 4%; top: 58%; animation-delay: 1.1s; } .q3 { left: 20%; top: 80%; animation-delay: 2.1s; }
+
+    /* ---------- heading ---------- */
+    h1 { margin-top: 38px; font-size: clamp(17px, 5.6vw, 38px); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; white-space: nowrap; }
+    h1 .w { display: inline-block; position: relative; opacity: 0; animation: wordIn .7s cubic-bezier(.2, 1.4, .4, 1) forwards; animation-delay: calc(.5s + var(--n) * 110ms); }
+    h1 .hl { color: var(--green); }
+    h1 .hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 6px; border-radius: 6px; z-index: -1;
+      background: linear-gradient(90deg, rgba(247,148,29,.55), rgba(247,148,29,.15)); transform: scaleX(0); transform-origin: left;
+      animation: grow .7s ease-out 1.5s forwards; }
+    h1 .hl i { display: inline-block; font-style: normal; transform-origin: 50% 100%; animation: jump 1.5s ease-in-out infinite; animation-delay: calc(1.9s + var(--k) * 100ms); }
+    .sub { margin-top: 12px; max-width: 440px; font-size: 17px; line-height: 1.6; color: var(--muted); opacity: 0; animation: rise .8s ease-out 1.3s forwards; }
+    .bn { margin-top: 6px; font-size: 17px; font-weight: 500; color: var(--green); opacity: 0; animation: rise .8s ease-out 1.5s forwards, breathe 3s ease-in-out 2.4s infinite; }
+
+    /* ---------- keyframes ---------- */
+    @keyframes logoIn { from { opacity: 0; transform: scale(.3) rotate(-10deg); } to { opacity: 1; transform: none; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes wordIn { from { opacity: 0; transform: translateY(26px) scale(.85); } to { opacity: 1; transform: none; } }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes drift { to { transform: translate(40px, 30px) scale(1.12); } }
+    @keyframes bub { 0% { transform: translateY(0) scale(.6); opacity: 0; } 12% { opacity: .55; } 100% { transform: translateY(-110vh) scale(1.2); opacity: 0; } }
+    @keyframes pulse { 50% { transform: scale(1.08); opacity: .8; } }
+    @keyframes bobby { 50% { transform: translateY(-9px); } }
+    @keyframes board { 0%, 100% { transform: translateY(0) rotate(-1.6deg); } 50% { transform: translateY(-9px) rotate(1.6deg); } }
+    @keyframes twinkle { 0%, 100% { transform: scale(.7) rotate(0); opacity: .6; } 50% { transform: scale(1.25) rotate(25deg); opacity: 1; } }
+    @keyframes sk { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes scan {
+      0%   { transform: translate(-22px, -26px); } 16% { transform: translate(24px, -26px); }
+      33%  { transform: translate(-22px, 2px); }   50% { transform: translate(24px, 2px); }
+      66%  { transform: translate(-22px, 30px); }  83% { transform: translate(24px, 30px); }
+      100% { transform: translate(-22px, -26px); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes zup { 0% { opacity: 0; transform: translate(0, 8px) scale(.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(22px, -38px) scale(1.15) rotate(12deg); } }
+    @keyframes qup { 0% { opacity: 0; transform: translateY(10px) scale(.6) rotate(-10deg); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1.15) rotate(12deg); } }
+    @keyframes jump {
+      0%, 46%, 100% { transform: translateY(0) scale(1, 1); }
+      6%  { transform: translateY(0) scale(1.14, .82); }
+      22% { transform: translateY(-20px) scale(.94, 1.1); }
+      38% { transform: translateY(0) scale(1.14, .84); }
+      43% { transform: translateY(0) scale(.96, 1.05); }
+    }
+    @keyframes breathe { 50% { transform: scale(1.04); } }
+
+    @media (max-height: 640px) { .stage { width: 170px; } .logo { width: 100px; } h1 { margin-top: 10px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .deco i, .deco b, .glow, .orbit, .orbit2, .board, .sk, .lens, .hand, .tag, .zz b, .q, .logoBox, h1 .hl i, .bn { animation: none; }
+      .zz b, .q { opacity: 1; }
+      h1 .w, .sub, .bn, .logo, .stage { opacity: 1; animation: none; }
+      h1 .hl::after { transform: none; animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deco" aria-hidden="true">
+    <i></i><i></i><i></i>
+    <b style="--l:8%;--s:16px;--c:#17a566;--t:11s;--d:0s"></b>
+    <b style="--l:22%;--s:26px;--c:#f7941d;--t:14s;--d:3s"></b>
+    <b style="--l:38%;--s:12px;--c:#38bdf8;--t:10s;--d:6s"></b>
+    <b style="--l:55%;--s:22px;--c:#17a566;--t:13s;--d:1.5s"></b>
+    <b style="--l:70%;--s:14px;--c:#f7941d;--t:12s;--d:4.5s"></b>
+    <b style="--l:84%;--s:24px;--c:#38bdf8;--t:15s;--d:2s"></b>
+    <b style="--l:93%;--s:12px;--c:#17a566;--t:10s;--d:7s"></b>
+  </div>
+
+  <main class="page">
+    <div class="logoBox"><img class="logo" src="https://exam.burobd.org/Images/BURO%20Logo.png" alt="BURO Bangladesh"></div>
+
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 220 200">
+        <defs>
+          <linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17a566"/><stop offset="1" stop-color="#0b7a49"/></linearGradient>
+          <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#17a566" stop-opacity=".28"/><stop offset="1" stop-color="#17a566" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="glow" cx="110" cy="100" r="96" fill="url(#gl)"/>
+        <g class="orbit"><circle cx="110" cy="100" r="98" fill="none" stroke="#9fd3b6" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="208" cy="100" r="5.5" fill="#f7941d"/></g>
+        <g class="orbit2"><circle cx="110" cy="100" r="84" fill="none" stroke="#ffd9a6" stroke-width="1.5" stroke-dasharray="1 8" stroke-linecap="round"/><circle cx="26" cy="100" r="4.5" fill="#17a566"/></g>
+        <g class="board">
+          <rect x="58" y="34" width="104" height="134" rx="14" fill="#000" opacity=".08" transform="translate(0 6)"/>
+          <rect x="58" y="34" width="104" height="134" rx="14" fill="#fff" stroke="#cfe3d8" stroke-width="2"/>
+          <rect x="86" y="24" width="48" height="22" rx="9" fill="url(#cl)"/>
+          <circle cx="110" cy="35" r="4" fill="#f6dc94"/>
+          <g>
+            <circle cx="80" cy="76" r="8" fill="none" stroke="#b9d6c8" stroke-width="2.5" stroke-dasharray="3 3"/>
+            <rect class="sk" x="97" y="72" width="50" height="8" rx="4" fill="#dbe8e1"/>
+            <circle cx="80" cy="104" r="8" fill="none" stroke="#b9d6c8" stroke-width="2.5" stroke-dasharray="3 3"/>
+            <rect class="sk" x="97" y="100" width="40" height="8" rx="4" fill="#dbe8e1"/>
+            <circle cx="80" cy="132" r="8" fill="none" stroke="#b9d6c8" stroke-width="2.5" stroke-dasharray="3 3"/>
+            <rect class="sk" x="97" y="128" width="46" height="8" rx="4" fill="#dbe8e1"/>
+          </g>
+          <g class="lens">
+            <circle cx="112" cy="102" r="17" fill="rgba(255,255,255,.45)" stroke="#f7941d" stroke-width="5"/>
+            <path d="M99 94q4-6 11-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+            <path d="M124 115l16 16" stroke="#f7941d" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g>
+          <circle cx="188" cy="38" r="16" fill="#fff" stroke="#f7941d" stroke-width="3"/>
+          <path d="M188 38V28" stroke="#12263a" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="hand" d="M188 38l8 4" stroke="#0b7a49" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="188" cy="38" r="2.4" fill="#12263a"/>
+        </g>
+      </svg>
+      <span class="zz"><b>Z</b><b>Z</b><b>Z</b></span>
+      <span class="q q1">?</span><span class="q q2">?</span><span class="q q3">?</span>
+      <span class="tag t2">⏳</span><span class="tag t3">✨</span>
+    </div>
+
+    <h1 aria-label="No exams are currently available">
+      <span class="w hl" style="--n:0"><i style="--k:0">N</i><i style="--k:1">o</i></span>
+      <span class="w hl" style="--n:1"><i style="--k:2">E</i><i style="--k:3">x</i><i style="--k:4">a</i><i style="--k:5">m</i><i style="--k:6">s</i></span>
+      <span class="w" style="--n:2">are</span>
+      <span class="w" style="--n:3">currently</span>
+      <span class="w" style="--n:4">available</span>
+    </h1>
+    <p class="sub">Please check back later.</p>
+    <p class="bn" lang="bn">এই মুহূর্তে কোনো পরীক্ষা নেই। অনুগ্রহ করে পরে আবার দেখুন।</p>
+  </main>
+
+</body>
+</html>
